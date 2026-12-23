@@ -1,0 +1,15 @@
+name: Build IPA
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - run: xcodebuild -project Kladka.xcodeproj -target Kladka -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/build" build
+      - run: mkdir Payload && cp -R build/Release-iphoneos/Kladka.app Payload/ && zip -r Kladka.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kladka-ipa
+          path: Kladka.ipa
