@@ -10,9 +10,6 @@ workflows:
       - xcodegen generate
       - xcodebuild -project Kladka.xcodeproj -target Kladka -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/build" build
       - mkdir Payload && cp -R build/Release-iphoneos/Kladka.app Payload/ && zip -r Kladka.ipa Payload
+      - zip Kladka-file.zip Kladka.ipa
     artifacts:
-      - Kladka.ipa
-    publishing:
-      email:
-        recipients:
-          - newcat12345@mail.ru
+      - Kladka-file.zip
